@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0D0A0B;
+  --color-obsidian: #140F11;
+  --color-plum: #22181D;
+  --color-mauve: #2E2027;
+  --color-rose: #FF6B8B;
+  --color-amber: #FBBF24;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html { background: #0D0A0B; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: #0D0A0B;
+  color: #F5EDE8;
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #FF6B8B; color: #0D0A0B; }
+::-webkit-scrollbar { width: 0px; height: 0px; }
+
+/* grain */
+.grain::after{
+  content:""; position:absolute; inset:-50%; pointer-events:none; opacity:.55; z-index:5;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  animation: grainMove 9s steps(10) infinite;
+}
+@keyframes grainMove{
+  0%,100%{transform:translate(0,0)} 10%{transform:translate(-5%,-8%)} 20%{transform:translate(-12%,4%)}
+  30%{transform:translate(6%,-14%)} 40%{transform:translate(-4%,12%)} 50%{transform:translate(-10%,6%)}
+  60%{transform:translate(12%,0)} 70%{transform:translate(0,10%)} 80%{transform:translate(3%,12%)} 90%{transform:translate(-8%,3%)}
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(245,237,232,.55);
+  color: transparent;
+}
+.text-outline-rose {
+  -webkit-text-stroke: 1px rgba(255,107,139,.7);
+  color: transparent;
+}
+.text-outline-faint {
+  -webkit-text-stroke: 1px rgba(245,237,232,.18);
+  color: transparent;
+}
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes morphBlob {
+  0%,100%{ border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%; }
+  33%{ border-radius: 63% 37% 42% 58% / 37% 63% 42% 58%; }
+  66%{ border-radius: 37% 63% 58% 42% / 58% 37% 63% 42%; }
+}
+@keyframes floatY { 0%,100%{transform:translateY(-8px)} 50%{transform:translateY(10px)} }
+@keyframes dashDraw { to { stroke-dashoffset: -200; } }
+@keyframes pulseGlow { 0%,100%{opacity:.35} 50%{opacity:1} }
+.animate-spin-slow{ animation: spinSlow 28s linear infinite; }
+.animate-spin-rev{ animation: spinRev 36s linear infinite; }
+.animate-morph{ animation: morphBlob 10s ease-in-out infinite; }
+.animate-float{ animation: floatY 6s ease-in-out infinite; }
+
+/* holographic pokemon foil */
+.holo-card{ position:relative; transform-style:preserve-3d; }
+.holo-card::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; z-index:20; pointer-events:none; opacity:0; transition:opacity .4s;
+  background:
+    radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.55) 0%, transparent 45%),
+    repeating-linear-gradient(115deg, transparent 0px, rgba(255,107,139,.18) 8px, rgba(251,191,36,.18) 16px, rgba(120,200,255,.18) 24px, transparent 32px);
+  background-position: var(--mx,50%) var(--my,50%), calc(var(--mx,50%) * 1.2) calc(var(--my,50%) * 1.2);
+  mix-blend-mode: color-dodge; filter: saturate(1.6);
+}
+.holo-card::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; z-index:21; pointer-events:none; opacity:0; transition:opacity .4s;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%);
+  background-size: 250% 250%; background-position: calc(var(--mx,50%) - 50%) calc(var(--my,50%) - 50%);
+  mix-blend-mode: overlay;
+}
+.holo-card:hover::before,.holo-card:hover::after{ opacity:1; }
+
+/* glass / metallic */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 40%, rgba(255,107,139,.08));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 24px 60px rgba(0,0,0,.45);
+}
+.metal {
+  background: linear-gradient(135deg, #3a2b33 0%, #191014 28%, #4a3540 50%, #140f11 72%, #2e2027 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset -12px -12px 30px rgba(0,0,0,.6), 0 30px 60px rgba(0,0,0,.5);
+}
+
+/* shape-outside wrap for pretext paragraph */
+.wrap-shape{ shape-outside: circle(38% at 50% 50%); float:left; width:52%; height:52%; }
+
+@media (prefers-reduced-motion: reduce){
+  .animate-spin-slow,.animate-spin-rev,.animate-morph,.animate-float,.grain::after{ animation: none !important; }
+}
